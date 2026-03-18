@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>Acortador de enlaces</h2>
+  <p>Ingresa el enlace que quieres acortar y, opcionalmente, agrega una imagen y una breve descripción.</p>
+
+  {% if message %}
+  <div style="
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    background: {% if message_type == 'success' %}#d1fae5{% elif message_type == 'warning' %}#fef3c7{% else %}#fee2e2{% endif %};
+    color: {% if message_type == 'success' %}#065f46{% elif message_type == 'warning' %}#92400e{% else %}#991b1b{% endif %};
+  ">
+    {{ message }}
+  </div>
+  {% endif %}
+
+  <form method="post">
+    <label>
+      Enlace original
+      <input name="original_url" type="url" placeholder="Pegar enlace" required />
+    </label>
+
+    <label>
+      Imagen (URL)
+      <input name="image_url" type="url" placeholder="Pegar dirección de imagen" />
+    </label>
+
+    <label>
+      Descripción del enlace
+      <textarea name="description" rows="3" placeholder="Descripción del enlace"></textarea>
+    </label>
+
+    <div style="margin-top: 1rem;">
+      <button class="btn" type="submit">Enviar</button>
+    </div>
+  </form>
+
+  {% if short_url %}
+  <div style="margin-top: 1.5rem;">
+    <h3>Enlace acortado</h3>
+    <input id="shortUrl" value="{{ short_url }}" readonly />
+    <button class="btn" type="button" onclick="navigator.clipboard.writeText(document.getElementById('shortUrl').value)">Copiar</button>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+  <h2>Enlaces guardados</h2>
+  {% if links %}
+  <table>
+    <thead>
+      <tr>
+        <th>Enlace original</th>
+        <th>Imagen (enlace)</th>
+        <th>Descripción del enlace</th>
+        <th>Enlace acortado</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for link in links %}
+      <tr>
+        <td style="word-break: break-word;">
+          <a href="{{ link.original_url }}" target="_blank" rel="noreferrer">{{ link.original_url }}</a>
+        </td>
+        <td class="center">
+          {% if link.image_url %}
+          <a href="{{ link.image_url }}" target="_blank" rel="noreferrer">
+            <img class="image-thumb" src="{{ link.image_url }}" alt="Imagen del enlace" />
+          </a>
+          {% else %}
+          <span class="small">Sin imagen</span>
+          {% endif %}
+        </td>
+        <td>
+          {% if link.description %}
+          {{ link.description }}
+          {% else %}
+          <span class="small">Sin descripción</span>
+          {% endif %}
+        </td>
+        <td style="word-break: break-word;">
+          <a href="{{ link.short_url }}" target="_blank" rel="noreferrer">{{ link.short_url }}</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p>No hay enlaces guardados todavía. Agrega uno desde <a href="{{ url_for('home') }}">Home</a>.</p>
+  {% endif %}
+</div>
+{% endblock %}
